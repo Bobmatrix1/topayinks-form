@@ -1,0 +1,355 @@
+{
+  "forms": [
+    {
+      "key": "master",
+      "title": "Topayinks Luxury Apartments — Master Website Information Form",
+      "description": "Complete this form with verified information about the real property. Every answer is used directly on the Topayinks website, booking engine, payment flow, and automated guest emails. Where a question says 'upload', attach the actual file. For the 11 individual apartments, submit the separate 'Apartment Details' form once per apartment (11 submissions).",
+      "sections": [
+        {
+          "title": "1. Brand & Legal Identity",
+          "description": "Used in the logo, navigation, footer, browser title, receipts, and legal pages.",
+          "questions": [
+            {"id": "brand_name", "prompt": "Exact official business name as it should appear on the website", "type": "TEXT", "required": true, "placeholder": "e.g. Topayinks Luxury Apartments", "site_use": "Navbar, footer, page titles, receipts, emails, structured data"},
+            {"id": "brand_tagline", "prompt": "Exact tagline under the brand name", "type": "TEXT", "required": true, "placeholder": "e.g. LUXURY APARTMENTS", "site_use": "Navbar and footer brand lockup"},
+            {"id": "brand_motto", "prompt": "Exact motto / slogan (from your rates menu: 'A higher quality of Living')", "type": "TEXT", "required": true, "site_use": "Footer, About page, email signature"},
+            {"id": "hero_headline", "prompt": "Approved homepage hero headline", "type": "TEXT", "required": true, "placeholder": "Your Comfort. Your Space. Your Stay.", "site_use": "Homepage hero H1 and SEO title"},
+            {"id": "hero_subheadline", "prompt": "Approved homepage hero supporting description (2–3 sentences)", "type": "PARAGRAPH", "required": true, "site_use": "Homepage hero description"},
+            {"id": "legal_entity", "prompt": "Registered legal entity / company name (for Terms & Privacy policies)", "type": "TEXT", "required": true, "site_use": "Terms & Conditions, Privacy Policy, receipts"},
+            {"id": "registration_number", "prompt": "Company registration number (RC / BN / CAC) and tax ID, if applicable", "type": "TEXT", "required": false, "site_use": "Legal pages and receipts"},
+            {"id": "years_operating", "prompt": "Year the business started operating", "type": "NUMBER", "required": false, "site_use": "About Us page"},
+            {"id": "brand_story", "prompt": "Approved brand story / About Us description (3–5 sentences, in your own words)", "type": "PARAGRAPH", "required": true, "site_use": "About Us page, homepage About teaser"},
+            {"id": "brand_colors", "prompt": "Official brand colours with HEX codes (primary, secondary, accent)", "type": "PARAGRAPH", "required": false, "site_use": "Global Liquid Glass design tokens"},
+            {"id": "logo_upload", "prompt": "Upload official logo files (SVG, transparent PNG, light version, dark version)", "type": "FILE_UPLOAD", "required": true, "multiple": true, "site_use": "Navbar, footer, favicon, receipts, email headers"},
+            {"id": "awards", "prompt": "Any awards, certifications, memberships, or press mentions to display", "type": "PARAGRAPH", "required": false, "site_use": "About Us and trust signals"}
+          ]
+        },
+        {
+          "title": "2. Property Location, Map & Directions",
+          "description": "The current website uses placeholder Lagos coordinates and a generic map. Replace every field below.",
+          "questions": [
+            {"id": "street_address", "prompt": "Full exact street address of the service apartment", "type": "PARAGRAPH", "required": true, "site_use": "Location section, footer, contact page, confirmation emails"},
+            {"id": "city", "prompt": "City", "type": "TEXT", "required": true, "site_use": "Location, SEO, structured data"},
+            {"id": "state_lga", "prompt": "State and Local Government Area (LGA)", "type": "TEXT", "required": true, "site_use": "Location, directions"},
+            {"id": "country", "prompt": "Country", "type": "TEXT", "required": true, "placeholder": "Nigeria", "site_use": "Location, currency & legal"},
+            {"id": "postal_code", "prompt": "Postal code, if any", "type": "TEXT", "required": false, "site_use": "Address and structured data"},
+            {"id": "gps_coordinates", "prompt": "Exact GPS latitude and longitude (e.g. 6.5244, 3.3792)", "type": "TEXT", "required": true, "site_use": "Map marker and structured data"},
+            {"id": "google_maps_link", "prompt": "Google Maps share link / plus code for the property", "type": "URL", "required": true, "site_use": "Get Directions button"},
+            {"id": "map_embed_code", "prompt": "Preferred map embed URL or iframe code (Google Maps or OpenStreetMap)", "type": "PARAGRAPH", "required": false, "site_use": "Homepage Location section, apartment pages, Contact page"},
+            {"id": "address_visibility", "prompt": "Should the exact address be shown publicly on the website, or only after booking?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Show exact address publicly", "Show area/landmark only, full address after confirmation", "Show exact address on map only"], "site_use": "Privacy & directions display"},
+            {"id": "landmarks", "prompt": "Nearest well-known landmarks for finding the building", "type": "PARAGRAPH", "required": true, "site_use": "Directions and Location section"},
+            {"id": "directions_airport", "prompt": "Directions from the main airport: route, distance, typical drive time, taxi/rideshare guidance", "type": "PARAGRAPH", "required": true, "site_use": "Guest arrival instructions"},
+            {"id": "nearby_attractions", "prompt": "List nearby attractions, restaurants, shopping centres, business districts, hospitals, pharmacies, ATMs, and places of worship WITH approximate distances/travel times", "type": "PARAGRAPH", "required": true, "site_use": "Homepage Location section & concierge recommendations"},
+            {"id": "neighborhood_description", "prompt": "Short description of the neighbourhood (ambience, safety, convenience)", "type": "PARAGRAPH", "required": false, "site_use": "Location and About sections"},
+            {"id": "arrival_instructions", "prompt": "Step-by-step arrival instructions (gate, reception, parking entry, lift, key handover)", "type": "PARAGRAPH", "required": true, "site_use": "Automated booking confirmation email"}
+          ]
+        },
+        {
+          "title": "3. Building, Reception, Security & Utilities",
+          "description": "Facilities and operational facts guests rely on before booking.",
+          "questions": [
+            {"id": "number_of_floors", "prompt": "Number of floors in the building", "type": "NUMBER", "required": true, "site_use": "About & apartment floor labels"},
+            {"id": "total_units", "prompt": "Total number of apartments/units (menu lists 11 — confirm if there are more)", "type": "NUMBER", "required": true, "placeholder": "11", "site_use": "Homepage stats, filtering"},
+            {"id": "reception_hours", "prompt": "Reception / front desk opening hours (or 24/7)", "type": "TEXT", "required": true, "site_use": "Contact page, arrival info, FAQ"},
+            {"id": "security_arrangement", "prompt": "Security details: guards, CCTV, gated access, access cards, intercom, on-site personnel", "type": "PARAGRAPH", "required": true, "site_use": "Amenities, About, safety information"},
+            {"id": "power_backup", "prompt": "Power backup: generator, solar, inverter — capacity, coverage, and any fuel/usage charges", "type": "PARAGRAPH", "required": true, "site_use": "FAQ and amenity descriptions"},
+            {"id": "water_supply", "prompt": "Water supply source, filtration, hot water system, and reliability notes", "type": "PARAGRAPH", "required": true, "site_use": "FAQ and amenity descriptions"},
+            {"id": "parking_details", "prompt": "Parking: number of spaces, covered/outdoor, free or paid, reservation required, height limit, EV charging", "type": "PARAGRAPH", "required": true, "site_use": "Amenities & booking FAQ"},
+            {"id": "elevator", "prompt": "Is there a working elevator/lift? Which floors does it serve? Any maintenance schedule?", "type": "PARAGRAPH", "required": true, "site_use": "Accessibility & arrival info"},
+            {"id": "fire_safety", "prompt": "Fire safety provisions (extinguishers, smoke detectors, alarms, evacuation plan)", "type": "PARAGRAPH", "required": false, "site_use": "House rules & safety section"},
+            {"id": "staff_languages", "prompt": "Languages spoken by reception and concierge staff", "type": "TEXT", "required": false, "site_use": "Guest expectations"},
+            {"id": "building_rules", "prompt": "Any building-wide rules not covered elsewhere (construction noise, access restrictions, visitor gates)", "type": "PARAGRAPH", "required": false, "site_use": "House rules & policies"},
+            {"id": "exterior_lobby_photos", "prompt": "Upload exterior, entrance, lobby, reception, corridor and parking photos", "type": "FILE_UPLOAD", "required": true, "multiple": true, "site_use": "About, homepage, gallery"},
+            {"id": "construction_notice", "prompt": "Any ongoing or planned construction/renovation that guests should know about", "type": "PARAGRAPH", "required": false, "site_use": "Booking disclosure"},
+            {"id": "accessibility", "prompt": "Accessibility features (step-free entry, wide doors, wheelchair access, ground-floor units)", "type": "PARAGRAPH", "required": false, "site_use": "Apartment details & FAQ"}
+          ]
+        },
+        {
+          "title": "4. Shared Amenities & Facilities",
+          "description": "For EVERY amenity, state whether it truly exists, its hours, whether it is free or paid, and any rules. Unavailable amenities will be removed from the website.",
+          "questions": [
+            {"id": "wifi_details", "prompt": "Wi-Fi: provider, speed (Mbps), coverage, how guests get the password, any data caps or fees", "type": "PARAGRAPH", "required": true, "site_use": "Amenities grid, apartment cards, FAQ"},
+            {"id": "pool_exists", "prompt": "Is there a swimming pool?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Yes — on site", "Yes — partner/nearby access", "No — remove from website"], "site_use": "Amenities section & filters"},
+            {"id": "pool_details", "prompt": "If yes: indoor/outdoor, opening hours, depth, lifeguard, towel service, children's access, fees, rules, photos", "type": "PARAGRAPH", "required": false, "site_use": "Amenity description & FAQ"},
+            {"id": "gym_exists", "prompt": "Is there a gym / fitness studio?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Yes — on site", "Yes — partner/nearby access", "No — remove from website"], "site_use": "Amenities section & filters"},
+            {"id": "gym_details", "prompt": "If yes: hours, equipment list, fee, age restrictions, towel/water, photos", "type": "PARAGRAPH", "required": false, "site_use": "Amenity description"},
+            {"id": "housekeeping_details", "prompt": "Housekeeping: what is included, frequency, hours, extra cleaning cost, how to request, linen/towel change policy", "type": "PARAGRAPH", "required": true, "site_use": "Amenities, guest services, pricing exclusions"},
+            {"id": "laundry_details", "prompt": "Laundry: in-unit washer/dryer or shared laundry room, self-service or attended, hours, pricing, detergent provided", "type": "PARAGRAPH", "required": true, "site_use": "Amenities & apartment details"},
+            {"id": "kitchen_standard", "prompt": "Confirm standard kitchen equipment in EVERY apartment (stove, oven, microwave, refrigerator, freezer, kettle, pots, pans, plates, cutlery, cups, chopping board, gas/electric)", "type": "PARAGRAPH", "required": true, "site_use": "Amenity descriptions & apartment details"},
+            {"id": "aircon_details", "prompt": "Air conditioning: which rooms have AC, type (split/central), individual controls, any usage charges", "type": "PARAGRAPH", "required": true, "site_use": "Amenity descriptions"},
+            {"id": "tv_details", "prompt": "TV: number per apartment, screen sizes, Smart TV / DSTV / streaming apps, remote, any subscription fees", "type": "PARAGRAPH", "required": true, "site_use": "Amenity descriptions"},
+            {"id": "workspace_details", "prompt": "Workspace: desk, chair, power outlets, USB ports, ergonomic setup, good lighting", "type": "PARAGRAPH", "required": false, "site_use": "Business/long-stay messaging"},
+            {"id": "other_facilities", "prompt": "Any other facilities: restaurant, bar, room service, rooftop/lounge, garden, BBQ, playground, spa, meeting/boardroom, co-working, business centre, luggage storage, safe, vending machines", "type": "PARAGRAPH", "required": false, "site_use": "Amenities section & Experience section"},
+            {"id": "services_fees", "prompt": "For each extra facility/service, state hours and whether it is free or paid (with exact prices)", "type": "PARAGRAPH", "required": false, "site_use": "Amenity descriptions & pricing transparency"},
+            {"id": "amenity_photos", "prompt": "Upload photos of all available amenities (pool, gym, lounge, parking, laundry, etc.)", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Amenities & Experience sections"},
+            {"id": "amenity_rules", "prompt": "Rules for shared facilities (pool hours, gym etiquette, guest limits, children, towels, footwear)", "type": "PARAGRAPH", "required": false, "site_use": "House rules & FAQ"},
+            {"id": "amenities_confirm_lists", "prompt": "Confirm which amenities apply to ALL apartments vs only specific apartments (list any exceptions)", "type": "PARAGRAPH", "required": true, "site_use": "Per-apartment amenity tags and filters"}
+          ]
+        },
+        {
+          "title": "5. Pricing, Payments & Refunds",
+          "description": "Enter your LATEST / CURRENT prices. Do not rely on any old printed rate sheet or menu — management must provide the up-to-date rates here.",
+          "questions": [
+            {"id": "currency", "prompt": "Currency used for all prices", "type": "TEXT", "required": true, "placeholder": "NGN (Nigerian Naira)", "site_use": "All price displays & Paystack"},
+            {"id": "confirm_rates", "prompt": "State your CURRENT official nightly rates (separate one-bedroom and two-bedroom rates, and the date these took effect). Do NOT copy old printed menu prices.", "type": "PARAGRAPH", "required": true, "site_use": "Apartment base prices"},
+            {"id": "pricing_effective_date", "prompt": "Date from which these current prices apply", "type": "DATE", "required": true, "site_use": "Pricing validity & audit"},
+            {"id": "price_change_reason", "prompt": "Who approved the current prices and why were they changed (if applicable)?", "type": "PARAGRAPH", "required": false, "site_use": "Pricing governance & audit"},
+            {"id": "weekend_pricing", "prompt": "Do you charge a weekend rate? If yes: exact amount/percentage, and exactly which days count as weekend", "type": "PARAGRAPH", "required": true, "site_use": "Automatic nightly pricing breakdown"},
+            {"id": "seasonal_pricing", "prompt": "Seasonal / holiday rates for the next 12–24 months: exact date ranges and nightly prices", "type": "PARAGRAPH", "required": false, "site_use": "Seasonal pricing calendar"},
+            {"id": "minimum_stay", "prompt": "Minimum number of nights (weekdays, weekends, public holidays, long weekends)", "type": "PARAGRAPH", "required": true, "site_use": "Booking engine validation"},
+            {"id": "maximum_stay", "prompt": "Maximum number of nights allowed per booking, if any", "type": "TEXT", "required": false, "site_use": "Booking engine validation"},
+            {"id": "long_stay_discounts", "prompt": "Your exact long-stay discount tiers (e.g. for 7, 14, 30+ nights), or state 'none'", "type": "PARAGRAPH", "required": true, "site_use": "Automatic discount calculation"},
+            {"id": "extra_guest_fee", "prompt": "Charge for extra guests beyond base occupancy, and per-night amount", "type": "PARAGRAPH", "required": false, "site_use": "Pricing breakdown"},
+            {"id": "extra_bed_fee", "prompt": "Extra bed / rollaway / cot availability and nightly charge", "type": "PARAGRAPH", "required": false, "site_use": "Apartment details & pricing"},
+            {"id": "security_deposit", "prompt": "Refundable security deposit / bond: amount, how collected, refund timeline and deduction rules", "type": "PARAGRAPH", "required": true, "site_use": "Booking policy, pricing disclosure, refund handling"},
+            {"id": "cleaning_service_fee", "prompt": "Cleaning fee or service fee charged per booking, if any (state 0 if none)", "type": "PARAGRAPH", "required": true, "site_use": "Pricing breakdown"},
+            {"id": "utility_charges", "prompt": "Are electricity, water, internet, or generator charges included? If not, exact billing method and rates", "type": "PARAGRAPH", "required": true, "site_use": "Price inclusions/exclusions & FAQ"},
+            {"id": "taxes", "prompt": "Any VAT, hotel levy, or local taxes included or added at checkout (exact rates)", "type": "PARAGRAPH", "required": true, "site_use": "Pricing breakdown & receipts"},
+            {"id": "payment_mode", "prompt": "How should online bookings be charged?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Full amount at booking", "Deposit now, balance before check-in", "Pay at property (no online charge)"], "site_use": "Checkout amount due & balance logic"},
+            {"id": "deposit_percent", "prompt": "If deposit: exact percentage or fixed amount, and deadline for paying the balance (hours/days before check-in)", "type": "PARAGRAPH", "required": false, "site_use": "Checkout & balance reminders"},
+            {"id": "hold_minutes", "prompt": "How long should an unpaid booking hold dates while the guest pays? (currently 30 minutes)", "type": "NUMBER", "required": true, "placeholder": "30", "site_use": "Inventory hold expiry timer"},
+            {"id": "accepted_payment_methods", "prompt": "All accepted payment methods (Paystack debit card, bank transfer, USSD, POS, cash, direct bank transfer) and exact bank account details for manual transfers", "type": "PARAGRAPH", "required": true, "site_use": "Checkout page, offline payment recording, receipts"},
+            {"id": "refund_policy", "prompt": "Exact cancellation/refund policy tiers by days before check-in (e.g. >14 days 100%, 7–14 days 50%, <7 days non-refundable), no-show policy, and refund processing timeframe", "type": "PARAGRAPH", "required": true, "site_use": "Booking policy, cancellation requests, refund processing"},
+            {"id": "promo_codes", "prompt": "Any promo codes, seasonal offers, corporate rates, or referral discounts: codes, % or amount, validity dates, restrictions", "type": "PARAGRAPH", "required": false, "site_use": "Special Offers section & checkout validation"},
+            {"id": "invoice_requirements", "prompt": "Receipt/invoice requirements and who signs or approves refunds and offline payments", "type": "PARAGRAPH", "required": false, "site_use": "Receipts & admin approval workflow"}
+          ]
+        },
+        {
+          "title": "6. Booking, Check-in / Check-out & House Rules",
+          "description": "Replaces the currently assumed 14:00 / 11:00 times and draft house rules.",
+          "questions": [
+            {"id": "checkin_time", "prompt": "Official check-in time", "type": "TEXT", "required": true, "placeholder": "14:00", "site_use": "Apartment pages, booking summary, confirmation email"},
+            {"id": "checkout_time", "prompt": "Official check-out time", "type": "TEXT", "required": true, "placeholder": "11:00", "site_use": "Apartment pages, booking summary, confirmation email"},
+            {"id": "early_checkin", "prompt": "Early check-in policy: request window, approval process, and any fee", "type": "PARAGRAPH", "required": true, "site_use": "FAQ & check-in policy"},
+            {"id": "late_checkout", "prompt": "Late check-out policy: request window, approval process, and hourly/full-night fees", "type": "PARAGRAPH", "required": true, "site_use": "FAQ & check-out policy"},
+            {"id": "id_requirements", "prompt": "Identification required at check-in (accepted ID types, copies kept, guest registration form)", "type": "PARAGRAPH", "required": true, "site_use": "Check-in policy & confirmation email"},
+            {"id": "minimum_age", "prompt": "Minimum age to book and check in", "type": "NUMBER", "required": true, "placeholder": "18", "site_use": "Booking policy"},
+            {"id": "visitor_policy", "prompt": "Visitor policy: day/night visitors, registration, maximum number, overnight guests, fees", "type": "PARAGRAPH", "required": true, "site_use": "House rules"},
+            {"id": "children_policy", "prompt": "Children/infants policy, cribs/cots, child safety notes", "type": "PARAGRAPH", "required": true, "site_use": "House rules & FAQ"},
+            {"id": "pet_policy", "prompt": "Pet policy (allowed / not allowed / conditions / fees)", "type": "PARAGRAPH", "required": true, "site_use": "House rules & filters"},
+            {"id": "smoking_policy", "prompt": "Smoking policy (indoors, balcony, designated outdoor areas, cleaning penalty)", "type": "PARAGRAPH", "required": true, "site_use": "House rules"},
+            {"id": "party_policy", "prompt": "Parties, events, gatherings, and external caterers policy", "type": "PARAGRAPH", "required": true, "site_use": "House rules"},
+            {"id": "quiet_hours", "prompt": "Exact quiet hours and noise restrictions", "type": "TEXT", "required": true, "site_use": "House rules"},
+            {"id": "damage_policy", "prompt": "Damage, breakage, missing items, lost keys/access cards policy and charges", "type": "PARAGRAPH", "required": true, "site_use": "Booking policy & house rules"},
+            {"id": "prohibited_items", "prompt": "Prohibited items or activities (illegal substances, weapons, commercial filming, etc.)", "type": "PARAGRAPH", "required": false, "site_use": "House rules"},
+            {"id": "amendments", "prompt": "Rules and fees for changing dates, guest count, or guest name after booking", "type": "PARAGRAPH", "required": true, "site_use": "Booking policy & dashboard"},
+            {"id": "emergency_procedures", "prompt": "Emergency contacts, fire evacuation, medical/help procedure for guests", "type": "PARAGRAPH", "required": false, "site_use": "In-room guide / confirmation email"}
+          ]
+        },
+        {
+          "title": "7. Guest Services & Local Recommendations",
+          "description": "Used in the Experience section, concierge messaging, and automated arrival emails.",
+          "questions": [
+            {"id": "welcome_amenity", "prompt": "Welcome gesture included (drinking water, welcome drink, snacks, flowers, fruit basket, none)", "type": "PARAGRAPH", "required": true, "site_use": "Experience section & arrival email"},
+            {"id": "welcome_note", "prompt": "Exact welcome message / note shown to guests on arrival or in confirmation email", "type": "PARAGRAPH", "required": false, "site_use": "Confirmation email & guest dashboard"},
+            {"id": "airport_transfer", "prompt": "Airport pickup/drop-off service: available? partner name, pricing, booking lead time", "type": "PARAGRAPH", "required": false, "site_use": "Concierge & FAQ"},
+            {"id": "extra_services", "prompt": "Optional paid services (grocery delivery, laundry service, cooking/chef, driver, tours, celebration setups, dry cleaning, ironing)", "type": "PARAGRAPH", "required": false, "site_use": "Guest services & FAQ"},
+            {"id": "maintenance_response", "prompt": "Maintenance and repair response times and how guests report issues", "type": "PARAGRAPH", "required": false, "site_use": "FAQ & support section"},
+            {"id": "corporate_longstay", "prompt": "Corporate accounts, long-stay packages, or relocation arrangements offered", "type": "PARAGRAPH", "required": false, "site_use": "Offers & About"},
+            {"id": "loyalty_program", "prompt": "Loyalty, repeat-guest, or referral benefits", "type": "PARAGRAPH", "required": false, "site_use": "Newsletter & offers"},
+            {"id": "recommended_restaurants", "prompt": "Approved list of nearby restaurants (names, cuisine, distance, opening hours)", "type": "PARAGRAPH", "required": false, "site_use": "Location & concierge recommendations"},
+            {"id": "recommended_shopping", "prompt": "Approved list of nearby malls, supermarkets, markets, and ATMs", "type": "PARAGRAPH", "required": false, "site_use": "Location section"},
+            {"id": "recommended_attractions", "prompt": "Approved list of nearby attractions, business hubs, hospitals/clinics, and places of worship", "type": "PARAGRAPH", "required": false, "site_use": "Location section"},
+            {"id": "experience_copy", "prompt": "Approved Experience / lifestyle section headline and description (or your preferred themes)", "type": "PARAGRAPH", "required": false, "site_use": "Homepage Experience section"},
+            {"id": "experience_photos", "prompt": "Upload lifestyle, lounge, pool, dining, and detail photos for the Experience section", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Experience & Amenities sections"}
+          ]
+        },
+        {
+          "title": "8. Website Copy & Content Approval",
+          "description": "Replace all drafted/placeholder text with management-approved wording.",
+          "questions": [
+            {"id": "why_choose_us", "prompt": "Exact 6 'Why Choose Us' selling points (titles + 1-sentence descriptions)", "type": "PARAGRAPH", "required": true, "site_use": "Homepage Why Choose Us grid"},
+            {"id": "faq_answers", "prompt": "Approved list of Frequently Asked Questions and their exact answers (add any we missed)", "type": "PARAGRAPH", "required": true, "site_use": "Contact page FAQ accordion"},
+            {"id": "booking_policy_text", "prompt": "Approved full Booking Policy wording", "type": "PARAGRAPH", "required": true, "site_use": "/policies/booking"},
+            {"id": "privacy_policy_text", "prompt": "Approved Privacy Policy wording (data collected, storage, retention, contact for deletion)", "type": "PARAGRAPH", "required": true, "site_use": "/policies/privacy"},
+            {"id": "terms_text", "prompt": "Approved Terms & Conditions wording (governing law, liability, disputes)", "type": "PARAGRAPH", "required": true, "site_use": "/policies/terms"},
+            {"id": "seo_title", "prompt": "Preferred SEO browser title and meta description", "type": "PARAGRAPH", "required": false, "site_use": "index.html meta tags & Open Graph"},
+            {"id": "seo_keywords", "prompt": "Target search keywords and city/area terms for SEO", "type": "PARAGRAPH", "required": false, "site_use": "Meta keywords, sitemap, local SEO"},
+            {"id": "newsletter_copy", "prompt": "Approved newsletter headline, description, and subscriber benefit", "type": "PARAGRAPH", "required": false, "site_use": "Homepage newsletter section"},
+            {"id": "contact_intro", "prompt": "Approved Contact page intro text", "type": "PARAGRAPH", "required": false, "site_use": "Contact page header"},
+            {"id": "footer_note", "prompt": "Any mandatory footer disclaimer, registration line, or legal notice", "type": "PARAGRAPH", "required": false, "site_use": "Footer"},
+            {"id": "social_links", "prompt": "Official social media profile URLs (Instagram, Facebook, X, LinkedIn, TikTok, YouTube)", "type": "PARAGRAPH", "required": false, "site_use": "Footer social links"},
+            {"id": "review_platforms", "prompt": "Links to your Google Business Profile, Booking.com, Airbnb, TripAdvisor, or other review listings", "type": "PARAGRAPH", "required": false, "site_use": "Trust signals & reviews"},
+            {"id": "content_languages", "prompt": "Should the website be available in any language other than English?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["English only", "English + other (specify below)"], "site_use": "Localisation planning"},
+            {"id": "copy_approval_contact", "prompt": "Who has final approval over all published website text and prices (name + email)?", "type": "TEXT", "required": true, "site_use": "Content governance"}
+          ]
+        },
+        {
+          "title": "9. Real Guest Testimonials & Reviews",
+          "description": "Current reviews are sample text and MUST be replaced with real, permissioned guest feedback.",
+          "questions": [
+            {"id": "testimonials", "prompt": "Provide 3–6 real guest testimonials: guest name (or initials), stay date, apartment stayed in, star rating, and exact quote", "type": "PARAGRAPH", "required": true, "site_use": "Homepage Testimonials section"},
+            {"id": "testimonial_permission", "prompt": "Confirm you have guest permission to publish these names and quotes publicly", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Yes — full names approved", "Yes — first name / initials only", "No — do not publish until approved"], "site_use": "Legal compliance"},
+            {"id": "google_reviews", "prompt": "Average rating and review count on Google / other platforms, if you want them displayed", "type": "PARAGRAPH", "required": false, "site_use": "Trust badges"},
+            {"id": "case_studies", "prompt": "Any notable corporate or long-stay guest stories approved for publication", "type": "PARAGRAPH", "required": false, "site_use": "About & Experience"},
+            {"id": "review_response_policy", "prompt": "Who monitors and responds to guest reviews, and within what timeframe?", "type": "PARAGRAPH", "required": false, "site_use": "Guest care workflow"},
+            {"id": "review_photos", "prompt": "Upload any guest-provided photos approved for website use", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Testimonials & galleries"}
+          ]
+        },
+        {
+          "title": "10. Special Offers & Promotions",
+          "description": "Current weekend, extended-stay, and seasonal offers are illustrative placeholders.",
+          "questions": [
+            {"id": "weekend_offer", "prompt": "Do you offer a specific weekend package? Exact title, discount/benefit, validity, and promo code", "type": "PARAGRAPH", "required": false, "site_use": "Special Offers section"},
+            {"id": "extended_stay_offer", "prompt": "Exact extended-stay offer (nights qualifying, discount %, inclusions)", "type": "PARAGRAPH", "required": false, "site_use": "Special Offers & pricing engine"},
+            {"id": "seasonal_offers", "prompt": "Upcoming seasonal/festive promotions with exact dates, benefits, and codes", "type": "PARAGRAPH", "required": false, "site_use": "Special Offers & banners"},
+            {"id": "offer_terms", "prompt": "Terms and conditions for each offer (blackout dates, minimum nights, non-combinable rules)", "type": "PARAGRAPH", "required": false, "site_use": "Offer display & booking validation"},
+            {"id": "offer_banners", "prompt": "Upload promotional banner images for offers", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Special Offers cards"},
+            {"id": "offer_approval", "prompt": "Who approves activating or ending a promotion on the website?", "type": "TEXT", "required": false, "site_use": "Admin CMS workflow"},
+            {"id": "offers_none", "prompt": "If you do NOT want any promotional offers displayed, tick here", "type": "CHECKBOX", "required": false, "options": ["Remove all Special Offers from website"], "site_use": "Hide offers section"}
+          ]
+        },
+        {
+          "title": "11. Contact, Support, WhatsApp & Notifications",
+          "description": "Replaces placeholder +234 800 000 0000 and reservations@topayinks.com.",
+          "questions": [
+            {"id": "support_phone", "prompt": "Main guest-facing phone number(s) with labels and hours (for click-to-call)", "type": "TEXT", "required": true, "site_use": "Navbar/footer contact & click-to-call"},
+            {"id": "whatsapp_number", "prompt": "WhatsApp Business number in international digits ONLY (e.g. 2348012345678)", "type": "TEXT", "required": true, "site_use": "WhatsApp buttons across site"},
+            {"id": "whatsapp_greeting", "prompt": "Prefilled WhatsApp message text when guests click the WhatsApp button", "type": "TEXT", "required": false, "site_use": "WhatsApp deep links"},
+            {"id": "support_email", "prompt": "General / guest support email address", "type": "EMAIL", "required": true, "site_use": "Contact page, footer, policies"},
+            {"id": "reservations_email", "prompt": "Reservations / bookings email address (if different)", "type": "EMAIL", "required": false, "site_use": "Booking confirmations"},
+            {"id": "accounts_email", "prompt": "Accounts / payments / refunds email address (if different)", "type": "EMAIL", "required": false, "site_use": "Payment receipts & refund queries"},
+            {"id": "emergency_phone", "prompt": "After-hours emergency / on-call manager number for guests", "type": "TEXT", "required": false, "site_use": "Arrival instructions & in-room info"},
+            {"id": "support_hours", "prompt": "Official support availability (24/7 or specific hours)", "type": "TEXT", "required": true, "site_use": "Why Choose Us, Contact, FAQ"},
+            {"id": "response_target", "prompt": "Target response time for inquiries, booking requests, and complaints", "type": "TEXT", "required": false, "site_use": "Support commitment text"},
+            {"id": "inquiry_routing", "prompt": "Who should receive website contact form submissions, new bookings, failed payments, and cancellation requests? Give names + emails.", "type": "PARAGRAPH", "required": true, "site_use": "Admin notification centre & email routing"},
+            {"id": "email_sender_name", "prompt": "Exact sender name and reply-to email for automated booking/payment emails", "type": "TEXT", "required": true, "site_use": "Automated email headers"},
+            {"id": "email_signature", "prompt": "Email signature / closing note for automated guest emails", "type": "PARAGRAPH", "required": false, "site_use": "All automated email templates"},
+            {"id": "notification_channels", "prompt": "Which events should trigger email/SMS/WhatsApp alerts to management (new booking, payment, failed payment, cancellation request, inquiry)?", "type": "PARAGRAPH", "required": false, "site_use": "Notification configuration"}
+          ]
+        },
+        {
+          "title": "12. Media & Photography Assets",
+          "description": "The site currently uses generic stock photography. Upload real assets or provide a Drive folder link.",
+          "questions": [
+            {"id": "photo_folder_link", "prompt": "Google Drive / Dropbox link containing all approved, high-resolution property photos", "type": "URL", "required": false, "site_use": "Bulk image replacement"},
+            {"id": "hero_photo", "prompt": "Upload the preferred full-width hero photograph (landscape, min 2000px wide)", "type": "FILE_UPLOAD", "required": true, "multiple": false, "site_use": "Homepage hero"},
+            {"id": "room_photo_sets", "prompt": "Upload or link labelled photo sets for all 11 apartments (living room, bedroom, kitchen, bathroom, balcony, details) — or confirm you will use the Apartment Details form", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Apartment cards, galleries, detail pages"},
+            {"id": "photo_usage_rights", "prompt": "Confirm you own or have rights to publish all uploaded images, and state any watermark or credit requirements", "type": "PARAGRAPH", "required": true, "site_use": "Copyright compliance"},
+            {"id": "photo_style", "prompt": "Preferred visual style / any photos that must NOT be used", "type": "PARAGRAPH", "required": false, "site_use": "Image curation"},
+            {"id": "video_tours", "prompt": "Links to any 360° virtual tours or video walkthroughs", "type": "PARAGRAPH", "required": false, "site_use": "Apartment detail gallery"},
+            {"id": "brochures", "prompt": "Upload existing brochures, rate sheets, floor plans, or PDF menus to cross-check accuracy", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Content verification"},
+            {"id": "brand_guidelines", "prompt": "Upload brand guidelines, colour palette, or typography specifications, if any", "type": "FILE_UPLOAD", "required": false, "multiple": true, "site_use": "Design system"}
+          ]
+        },
+        {
+          "title": "13. Technical, Admin Access & Launch Readiness",
+          "description": "Information needed to connect real services and hand over the running website.",
+          "questions": [
+            {"id": "domain_name", "prompt": "Intended live domain name(s)", "type": "TEXT", "required": false, "site_use": "CORS, sitemap, robots.txt, SEO"},
+            {"id": "paystack_account_owner", "prompt": "Who owns the Paystack account and settlement bank account? Can webhooks be configured?", "type": "PARAGRAPH", "required": true, "site_use": "Paystack go-live setup"},
+            {"id": "firebase_owner", "prompt": "Who can create/provide the Firebase project, service account JSON, and Firebase Auth configuration?", "type": "TEXT", "required": true, "site_use": "Firestore & Auth setup"},
+            {"id": "email_provider", "prompt": "Preferred email delivery provider (Resend, Gmail/Google Workspace SMTP, other) and who owns it", "type": "TEXT", "required": false, "site_use": "Email delivery setup"},
+            {"id": "cloudinary_owner", "prompt": "Who can provide Cloudinary credentials for production image uploads?", "type": "TEXT", "required": false, "site_use": "Image upload configuration"},
+            {"id": "admin_users", "prompt": "List all staff who need Admin Dashboard access: full name, email, and role/responsibilities", "type": "PARAGRAPH", "required": true, "site_use": "RBAC & admin account provisioning"},
+            {"id": "approval_workflow", "prompt": "Who approves price changes, refunds, offline payments, cancellations, and content publishing?", "type": "PARAGRAPH", "required": true, "site_use": "Admin permissions & audit governance"},
+            {"id": "analytics_tracking", "prompt": "Do you use Google Analytics 4, Meta Pixel, or other tracking? Provide IDs and consent requirements.", "type": "PARAGRAPH", "required": false, "site_use": "Analytics & cookie policy"},
+            {"id": "data_retention", "prompt": "How long should booking records, guest data, and payment receipts be retained?", "type": "TEXT", "required": false, "site_use": "Privacy policy & backups"},
+            {"id": "timezone", "prompt": "Property local time zone (for dates, check-in reminders, and reports)", "type": "TEXT", "required": true, "placeholder": "Africa/Lagos (WAT, UTC+1)", "site_use": "Date/time handling"},
+            {"id": "launch_date", "prompt": "Target launch / go-live date and any soft-launch or beta test plan", "type": "DATE", "required": false, "site_use": "Launch checklist"},
+            {"id": "test_bookings", "prompt": "Who will perform test bookings and real-money test payments before launch?", "type": "TEXT", "required": false, "site_use": "Pre-launch QA"},
+            {"id": "reporting_needs", "prompt": "Any recurring reports needed (daily bookings, occupancy, revenue, tax/accounting exports)?", "type": "PARAGRAPH", "required": false, "site_use": "Admin exports & scheduled reports"},
+            {"id": "additional_notes", "prompt": "Anything else about the real property, operations, or website that is NOT covered by this form", "type": "PARAGRAPH", "required": false, "site_use": "Final accuracy review"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "apartment",
+      "title": "Topayinks Luxury Apartments — Apartment Details (Submit ONCE PER APARTMENT × 11)",
+      "description": "Fill this form 11 times — once for each of: Rome, Lisbon, California, Casablanca, Barcelona, New Jersey, Istanbul, Paris, New York, Dubai, Tokyo. Select the apartment name first. Every field describes THAT specific residence.",
+      "sections": [
+        {
+          "title": "A. Identity & Rate",
+          "description": "Enter the LATEST rates and verified specifications for THIS specific residence. Do not use prices from the old printed menu.",
+          "questions": [
+            {"id": "apt_name", "prompt": "Apartment designation", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Rome", "Lisbon", "California", "Casablanca", "Barcelona", "New Jersey", "Istanbul", "Paris", "New York", "Dubai", "Tokyo"], "site_use": "Apartment name & URL slug"},
+            {"id": "apt_category", "prompt": "Collection / category", "type": "MULTIPLE_CHOICE", "required": true, "options": ["One-Bedroom", "Two-Bedroom"], "site_use": "Category filter & listing"},
+            {"id": "apt_floor_label", "prompt": "Exact location / floor label", "type": "TEXT", "required": true, "helper": "Menu labels: Ground Floor (Back of Reception), Ground Floor (Front), Ground Floor (Back), First Floor (Front), First Floor (Back), Second Floor (Front), Second Floor (Back), Ground Floor, First Floor (Right), First Floor (Left), Second Floor", "site_use": "Location line & filters"},
+            {"id": "apt_base_price", "prompt": "CURRENT standard nightly rate for this apartment (NGN) — enter the latest price, NOT the old printed menu rate", "type": "NUMBER", "required": true, "placeholder": "Enter current nightly price in NGN (numbers only)", "site_use": "Pricing engine base rate"},
+            {"id": "apt_weekend_price", "prompt": "CURRENT weekend nightly rate for this apartment (NGN), if different", "type": "NUMBER", "required": false, "placeholder": "Leave blank if same as standard rate", "site_use": "Weekend pricing"},
+            {"id": "apt_peak_price", "prompt": "CURRENT peak / holiday nightly rate (NGN) and dates, if any", "type": "PARAGRAPH", "required": false, "site_use": "Peak & seasonal pricing"},
+            {"id": "apt_price_effective_from", "prompt": "Effective date of this apartment's current price", "type": "DATE", "required": false, "site_use": "Pricing audit trail"},
+            {"id": "apt_special_rates", "prompt": "Any apartment-specific seasonal, holiday, or minimum-stay rates", "type": "PARAGRAPH", "required": false, "site_use": "Seasonal pricing overrides"},
+            {"id": "apt_max_guests", "prompt": "Maximum number of guests allowed in this apartment", "type": "NUMBER", "required": true, "site_use": "Guest capacity filter & validation"},
+            {"id": "apt_active", "prompt": "Is this apartment currently available for booking?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Active — bookable", "Temporarily unavailable / under maintenance", "Permanently closed / do not list"], "site_use": "Listing visibility"},
+            {"id": "apt_highlights", "prompt": "Top 3–5 unique selling points or defining features of this specific apartment", "type": "PARAGRAPH", "required": true, "site_use": "Highlight chips & description"},
+            {"id": "apt_description", "prompt": "Approved description of this apartment (2–4 sentences, in your own words)", "type": "PARAGRAPH", "required": true, "site_use": "Apartment detail page & SEO"}
+          ]
+        },
+        {
+          "title": "B. Bedrooms, Beds & Bathrooms",
+          "description": "Exact sleeping and bathroom configuration.",
+          "questions": [
+            {"id": "apt_bedrooms", "prompt": "Number of bedrooms", "type": "NUMBER", "required": true, "site_use": "Specifications & bedroom filter"},
+            {"id": "apt_bed_config", "prompt": "Exact bed configuration per bedroom (e.g. Bedroom 1: 1 King; Bedroom 2: 2 Singles), including mattress sizes", "type": "PARAGRAPH", "required": true, "site_use": "Apartment specifications"},
+            {"id": "apt_bathrooms", "prompt": "Number of bathrooms", "type": "NUMBER", "required": true, "site_use": "Specifications"},
+            {"id": "apt_bath_type", "prompt": "Bathroom details: en-suite? walk-in shower, bathtub, water heater, toiletries, towels, hairdryer", "type": "PARAGRAPH", "required": true, "site_use": "Apartment description"},
+            {"id": "apt_linens", "prompt": "Linen and towel provision (sets per guest, changes included)", "type": "PARAGRAPH", "required": false, "site_use": "FAQ & housekeeping info"},
+            {"id": "apt_wardrobes", "prompt": "Wardrobe / storage / safe availability", "type": "PARAGRAPH", "required": false, "site_use": "Apartment features"},
+            {"id": "apt_blackout", "prompt": "Window coverings (blackout curtains, blinds, sheer)", "type": "TEXT", "required": false, "site_use": "Comfort description"},
+            {"id": "apt_ac_units", "prompt": "Number and location of AC units / fans", "type": "PARAGRAPH", "required": true, "site_use": "Amenity accuracy"},
+            {"id": "apt_crib", "prompt": "Is a crib/cot or bed guard available on request?", "type": "TEXT", "required": false, "site_use": "Family-friendly filter"},
+            {"id": "apt_extra_bed", "prompt": "Can an extra bed be added in this apartment? Fee and setup time", "type": "PARAGRAPH", "required": false, "site_use": "Occupancy & pricing"}
+          ]
+        },
+        {
+          "title": "C. Kitchen & Appliances",
+          "description": "Confirm exactly what is in THIS apartment's kitchen.",
+          "questions": [
+            {"id": "apt_kitchen_type", "prompt": "Kitchen type: full kitchen or kitchenette?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Full kitchen", "Kitchenette", "No kitchen"], "site_use": "Amenity tags"},
+            {"id": "apt_cooking", "prompt": "Cooking appliances present (gas/electric stove, cooker, oven, microwave, kettle, toaster, blender, extractor)", "type": "PARAGRAPH", "required": true, "site_use": "Kitchen description"},
+            {"id": "apt_fridge", "prompt": "Refrigerator/freezer size and features", "type": "TEXT", "required": true, "site_use": "Kitchen description"},
+            {"id": "apt_cookware", "prompt": "Cookware, utensils, plates, cutlery, glasses, chopping board provided?", "type": "PARAGRAPH", "required": true, "site_use": "Kitchen description"},
+            {"id": "apt_dining", "prompt": "Dining table and number of chairs", "type": "TEXT", "required": true, "site_use": "Apartment features"},
+            {"id": "apt_water", "prompt": "Drinking water provision (filtered tap, dispenser, bottled water, none)", "type": "TEXT", "required": false, "site_use": "FAQ"},
+            {"id": "apt_dishwasher", "prompt": "Dishwasher present? (yes/no)", "type": "MULTIPLE_CHOICE", "required": false, "options": ["Yes", "No"], "site_use": "Amenity list"},
+            {"id": "apt_laundry_inunit", "prompt": "Is there an in-unit washing machine / dryer?", "type": "PARAGRAPH", "required": true, "site_use": "Laundry amenity accuracy"},
+            {"id": "apt_iron", "prompt": "Iron, ironing board, clothes drying rack/hanger provided?", "type": "PARAGRAPH", "required": false, "site_use": "Apartment features"},
+            {"id": "apt_kitchen_missing", "prompt": "Anything commonly expected that is NOT provided in this kitchen?", "type": "PARAGRAPH", "required": false, "site_use": "Honest disclosure / FAQ"}
+          ]
+        },
+        {
+          "title": "D. Furniture, Electronics & Comfort",
+          "description": "Living space, entertainment, workspace, and connectivity for THIS apartment.",
+          "questions": [
+            {"id": "apt_living", "prompt": "Living room furniture (sofa seats, armchairs, coffee table, rug, décor)", "type": "PARAGRAPH", "required": true, "site_use": "Apartment description & photos caption"},
+            {"id": "apt_tv", "prompt": "TV: number, screen size, Smart TV / DSTV / Netflix / YouTube, remote, decoder", "type": "PARAGRAPH", "required": true, "site_use": "Smart TV amenity"},
+            {"id": "apt_wifi", "prompt": "Wi-Fi in this apartment: speed/router location, or shared building network?", "type": "PARAGRAPH", "required": true, "site_use": "Wi-Fi amenity accuracy"},
+            {"id": "apt_workspace", "prompt": "Workspace: desk/table, chair, power sockets, USB ports, lighting", "type": "PARAGRAPH", "required": false, "site_use": "Remote-work messaging"},
+            {"id": "apt_power_outlets", "prompt": "Power outlet type/voltage and number of bedside & desk outlets", "type": "TEXT", "required": false, "site_use": "Guest preparation info"},
+            {"id": "apt_balcony", "prompt": "Balcony or outdoor space? Size, furniture, railing, accessibility", "type": "PARAGRAPH", "required": false, "site_use": "Balcony amenity & highlights"},
+            {"id": "apt_view", "prompt": "View from windows (city, courtyard, street, water, garden)", "type": "TEXT", "required": false, "site_use": "Apartment description"},
+            {"id": "apt_size", "prompt": "Approximate floor area in square metres (or room dimensions), if known", "type": "TEXT", "required": false, "site_use": "Apartment specifications"},
+            {"id": "apt_soundproofing", "prompt": "Noise / soundproofing notes (road-facing, quiet courtyard, etc.)", "type": "PARAGRAPH", "required": false, "site_use": "Guest expectations"},
+            {"id": "apt_decor", "prompt": "Interior style/colour scheme and any distinctive décor details", "type": "PARAGRAPH", "required": false, "site_use": "Accurate copywriting"}
+          ]
+        },
+        {
+          "title": "E. Apartment-Specific Rules, Housekeeping & Extras",
+          "description": "Only include rules or extras that differ from the building-wide policy.",
+          "questions": [
+            {"id": "apt_housekeeping", "prompt": "Housekeeping for this apartment: frequency included, what is cleaned, extra service cost", "type": "PARAGRAPH", "required": true, "site_use": "Housekeeping amenity"},
+            {"id": "apt_checkin", "prompt": "Apartment-specific check-in/check-out time, if different from the building standard", "type": "TEXT", "required": false, "site_use": "Apartment detail page"},
+            {"id": "apt_rules", "prompt": "Any apartment-specific house rules (e.g. no cooking of certain foods, balcony restrictions, no high heels)", "type": "PARAGRAPH", "required": false, "site_use": "House rules section"},
+            {"id": "apt_smoking", "prompt": "Is smoking allowed on this apartment's balcony or inside?", "type": "MULTIPLE_CHOICE", "required": true, "options": ["Non-smoking throughout", "Balcony only", "Allowed inside"], "site_use": "House rules"},
+            {"id": "apt_pets", "prompt": "Are pets allowed in this apartment? Conditions and fees", "type": "PARAGRAPH", "required": false, "site_use": "Pet policy"},
+            {"id": "apt_access", "prompt": "Key/lock system (physical key, keypad, smart lock), number of keys, lost-key fee", "type": "PARAGRAPH", "required": true, "site_use": "Check-in instructions"},
+            {"id": "apt_inventory", "prompt": "Is there a check-in inventory checklist or condition report for this apartment?", "type": "PARAGRAPH", "required": false, "site_use": "Damage policy"},
+            {"id": "apt_extras", "prompt": "Any apartment-specific extras (e.g. private elevator lobby, dedicated parking spot, mini-bar, coffee machine, speaker)", "type": "PARAGRAPH", "required": false, "site_use": "Highlights & amenities"}
+          ]
+        },
+        {
+          "title": "F. Photos & Final Confirmation",
+          "description": "Photographs are essential for accurate guest expectations.",
+          "questions": [
+            {"id": "apt_photos", "prompt": "Upload ALL photos of this apartment (living room, every bedroom, kitchen, every bathroom, balcony, view, details)", "type": "FILE_UPLOAD", "required": true, "multiple": true, "site_use": "Apartment gallery & card image"},
+            {"id": "apt_photo_labels", "prompt": "List any photos that must be used as the main/cover image, or any photos NOT to publish", "type": "PARAGRAPH", "required": false, "site_use": "Gallery ordering"},
+            {"id": "apt_floorplan", "prompt": "Upload a floor plan or unit layout, if available", "type": "FILE_UPLOAD", "required": false, "multiple": false, "site_use": "Apartment detail page"},
+            {"id": "apt_video", "prompt": "Link to a video walkthrough or 360° tour for this apartment, if any", "type": "URL", "required": false, "site_use": "Gallery"},
+            {"id": "apt_discrepancies", "prompt": "Does ANYTHING on the current website differ from the real apartment for this entry? Describe all corrections needed.", "type": "PARAGRAPH", "required": false, "site_use": "Final accuracy checklist"}
+          ]
+        }
+      ]
+    }
+  ]
+}
