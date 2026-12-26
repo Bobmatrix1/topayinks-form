@@ -1,5 +1,5 @@
 import {
-  Wifi, Waves, ChefHat, Wind, Tv, ShieldCheck, Car, Sparkles, Shirt, Dumbbell,
+  Wifi, Waves, ChefHat, Wind, Tv, ShieldCheck, Car, Shirt, Dumbbell,
   Headphones, Shield, Sofa, CalendarDays, MapPin, Laptop, Sun, Coffee, BedDouble,
   Bath, KeyRound, Star, type LucideIcon,
 } from 'lucide-react'
@@ -7,15 +7,15 @@ import {
 const MAP: Record<string, LucideIcon> = {
   wifi: Wifi, pool: Waves, waves: Waves, kitchen: ChefHat, 'chef-hat': ChefHat,
   air_conditioning: Wind, wind: Wind, smart_tv: Tv, tv: Tv, security: ShieldCheck,
-  'shield-check': ShieldCheck, parking: Car, car: Car, housekeeping: Sparkles,
-  sparkles: Sparkles, laundry: Shirt, shirt: Shirt, gym: Dumbbell, dumbbell: Dumbbell,
+  'shield-check': ShieldCheck, parking: Car, car: Car, housekeeping: ShieldCheck,
+  sparkles: Star, laundry: Shirt, shirt: Shirt, gym: Dumbbell, dumbbell: Dumbbell,
   headphones: Headphones, shield: Shield, sofa: Sofa, calendar: CalendarDays,
   'calendar-days': CalendarDays, 'map-pin': MapPin, workspace: Laptop, balcony: Sun,
   coffee: Coffee, bed: BedDouble, bath: Bath, key: KeyRound, star: Star,
 }
 
 export function Icon({ name, className = 'h-5 w-5' }: { name: string; className?: string }) {
-  const Cmp = MAP[name] || Sparkles
+  const Cmp = MAP[name] || Star
   return <Cmp className={className} strokeWidth={1.6} />
 }
 

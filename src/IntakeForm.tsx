@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  CheckCircle2, ChevronDown, ChevronRight, Upload, X, Send, Sparkles,
+  CheckCircle2, ChevronDown, ChevronRight, Upload, X, Send,
   Copy, Trash2, FileText, Download, Expand, Minimize,
   Save, Building2, BedDouble, List, Check,
 } from 'lucide-react'
@@ -652,7 +652,7 @@ export default function IntakeForm() {
 
           {/* Final submit card */}
           <GlassCard strong className="p-8 text-center">
-            <Sparkles className="mx-auto h-7 w-7 text-gold-600" />
+            <CheckCircle2 className="mx-auto h-7 w-7 text-gold-600" />
             <h2 className="mt-3 font-display text-3xl font-semibold text-charcoal">Ready to send?</h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-charcoal-muted">
               Submitting sends your complete answers and all attached photos directly to the Topayinks management Telegram chat
