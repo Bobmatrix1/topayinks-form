@@ -8,6 +8,10 @@
   },
   "rewrites": [
     {
+      "source": "/api/submit-intake",
+      "destination": "/api/submit_intake"
+    },
+    {
       "source": "/((?!api/|assets/|favicon.svg|robots.txt).*)",
       "destination": "/index.html"
     }
