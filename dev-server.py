@@ -1,9 +1,9 @@
-"""Local dev server for the standalone form site.
+\"\"\"Local dev server for the standalone form site.
 
-Serves dist/ and routes /api/submit-intake to the exact Vercel serverless function,
+Serves dist/ and routes /api/submit-intake to the form handler,
 so the full form + Telegram flow can be tested locally without `vercel dev`.
 Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID before running.
-"""
+\"\"\"
 from __future__ import annotations
 
 import io
@@ -32,20 +32,19 @@ class DevHandler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         length = int(self.headers.get("Content-Length") or 0)
-        req = type("Req", (), {
-            "method": "POST",
-            "headers": dict(self.headers),
-            "rfile": io.BytesIO(self.rfile.read(length)),
-        })()
-        res = submit_intake.handler(req)
-        payload = res.get("body")
-        body = payload.encode("utf-8") if isinstance(payload, str) else json.dumps(payload).encode("utf-8")
-        self.send_response(res["statusCode"])
+        raw = self.rfile.read(length) if length else b""
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except Exception:
+            payload = {}
+        status, body = submit_intake._handle(payload)
+        out = json.dumps(body).encode("utf-8")
+        self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Length", str(len(out)))
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(out)
 
     def do_GET(self):
         if self.path.startswith("/api/"):

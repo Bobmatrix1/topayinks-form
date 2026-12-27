@@ -177,35 +177,16 @@ def deliver(token: str, chat_id: str, text: str, urls: List[dict], b64_files: Li
             "files": sent_files, "errors": errors}
 
 
-def handler(request):
-    """Vercel Python Serverless Function entry point."""
-    method = getattr(request, "method", "POST")
-    if method == "OPTIONS":
-        return _respond(200, {"ok": True})
-    if method != "POST":
-        return _respond(405, {"detail": "Use POST"})
-
+def _handle(payload: dict) -> tuple[int, dict]:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
     if not token or not chat_id:
-        return _respond(503, {
+        return 503, {
             "detail": "Telegram is not configured. Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel environment variables.",
             "saved": False,
-        })
-
-    headers = getattr(request, "headers", {}) or {}
-    length = int(headers.get("Content-Length") or headers.get("content-length") or 0)
-    max_bytes = int(os.environ.get("MAX_PAYLOAD_BYTES") or 4_200_000)
-    if length > max_bytes:
-        return _respond(413, {"detail": "Submission too large. Enable Cloudinary photo upload or attach fewer photos."})
-    rfile = getattr(request, "rfile", None)
-    raw = rfile.read(length) if rfile is not None and length else b""
-    try:
-        payload = json.loads(raw.decode("utf-8"))
-    except Exception:
-        return _respond(400, {"detail": "Invalid JSON payload"})
+        }
     if not isinstance(payload, dict) or not isinstance(payload.get("answers"), dict):
-        return _respond(400, {"detail": "Missing answers"})
+        return 400, {"detail": "Missing answers"}
 
     sub_id = _ref()
     now = datetime.now(timezone.utc).isoformat()
@@ -213,16 +194,48 @@ def handler(request):
     try:
         result = deliver(token, chat_id, text, payload.get("image_urls") or [], payload.get("files_base64") or [])
     except Exception as exc:
-        return _respond(502, {"detail": str(exc).replace(token, "***"), "saved": False})
+        return 502, {"detail": str(exc).replace(token, "***"), "saved": False}
 
     if not result["sent"]:
-        return _respond(502, {"detail": "Telegram delivery failed: " + "; ".join(result["errors"]), "saved": False})
+        return 502, {"detail": "Telegram delivery failed: " + "; ".join(result["errors"]), "saved": False}
 
-    return _respond(200, {
+    return 200, {
         "submission_id": sub_id,
         "saved": True,
         "telegram_sent": True,
         "telegram_messages": result["messages"],
         "telegram_files": result["files"],
         "telegram_errors": result["errors"],
-    })
+    }
+
+
+# Vercel Python Serverless Function entry point
+from http.server import BaseHTTPRequestHandler
+
+class handler(BaseHTTPRequestHandler):
+    def _send(self, status: int, body: dict):
+        data = json.dumps(body).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_OPTIONS(self):
+        self._send(200, {"ok": True})
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length") or 0)
+        max_bytes = int(os.environ.get("MAX_PAYLOAD_BYTES") or 4_200_000)
+        if length > max_bytes:
+            return self._send(413, {"detail": "Submission too large. Enable Cloudinary photo upload or attach fewer photos."})
+        raw = self.rfile.read(length) if length else b""
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except Exception:
+            return self._send(400, {"detail": "Invalid JSON payload"})
+        status, body = _handle(payload)
+        return self._send(status, body)
