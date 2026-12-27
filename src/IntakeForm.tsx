@@ -384,7 +384,7 @@ export default function IntakeForm() {
           <p className="eyebrow mt-6">{result.submission_id}</p>
           <h1 className="mt-3 font-display text-4xl font-medium text-charcoal sm:text-5xl">Submission delivered.</h1>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-charcoal-muted">
-            Thank you. Your details and {result.telegram_files} attachment(s) were sent to Topayinks management on Telegram ({result.telegram_messages} message{result.telegram_messages === 1 ? '' : 's'}).
+            Thank you. Your details and {result.telegram_files} attachment(s) were sent to the developer.
           </p>
           {result.telegram_errors?.length > 0 && (
             <p className="mx-auto mt-4 max-w-lg rounded-2xl bg-burgundy-50 p-4 text-xs text-burgundy-700">
