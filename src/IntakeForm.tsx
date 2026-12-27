@@ -150,10 +150,10 @@ function QuestionField({
         </div>
       ) : (
         <input id={`f-${fieldKey}`}
-          type={q.type === 'DATE' ? 'date' : q.type === 'EMAIL' ? 'email' : q.type === 'URL' ? 'url' : 'text'}
-          inputMode={q.type === 'NUMBER' ? 'numeric' : undefined}
+          type={q.type === 'DATE' ? 'date' : q.type === 'EMAIL' ? 'email' : 'text'}
+          inputMode={q.type === 'URL' ? 'url' : q.type === 'NUMBER' ? 'numeric' : undefined}
           value={value} onChange={(e) => onChange(e.target.value)}
-          placeholder={q.type === 'NUMBER' ? 'Enter number…' : 'Type your answer here…'}
+          placeholder={q.type === 'URL' ? 'https://... (or paste map link / plus code)' : q.type === 'NUMBER' ? 'Enter number.' : 'Type your answer here.'}
           className="field mt-2.5 !rounded-xl" />
       )}
       <p className="mt-1.5 text-[10px] uppercase tracking-wider text-gold-600">Website use: {q.site_use}</p>
