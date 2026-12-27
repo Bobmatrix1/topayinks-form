@@ -382,9 +382,9 @@ export default function IntakeForm() {
             <CheckCircle2 className="h-8 w-8" />
           </div>
           <p className="eyebrow mt-6">{result.submission_id}</p>
-          <h1 className="mt-3 font-display text-4xl font-medium text-charcoal sm:text-5xl">Sent to Telegram.</h1>
+          <h1 className="mt-3 font-display text-4xl font-medium text-charcoal sm:text-5xl">Submission delivered.</h1>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-charcoal-muted">
-            Your information and {result.telegram_files} attachment(s) were delivered to the management Telegram chat in {result.telegram_messages} message(s).
+            Thank you. Your details and {result.telegram_files} attachment(s) were sent to Topayinks management on Telegram ({result.telegram_messages} message{result.telegram_messages === 1 ? '' : 's'}).
           </p>
           {result.telegram_errors?.length > 0 && (
             <p className="mx-auto mt-4 max-w-lg rounded-2xl bg-burgundy-50 p-4 text-xs text-burgundy-700">

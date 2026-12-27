@@ -51,7 +51,7 @@ await step('Glass confirm modal and Telegram serverless submission', async () =>
   await page.getByRole('button', { name: /Submit to Telegram/ }).first().click()
   await page.getByRole('dialog', { name: /Some fields are still blank/ }).waitFor()
   await page.getByRole('button', { name: 'Submit Anyway' }).click()
-  await page.getByText('Sent to Telegram.').waitFor({ timeout: 25000 })
+  await page.getByText('Submission delivered.').waitFor({ timeout: 25000 })
   const ref = await page.locator('.eyebrow').first().textContent()
   if (!ref?.startsWith('FORM-')) throw new Error('No submission ID')
 })
